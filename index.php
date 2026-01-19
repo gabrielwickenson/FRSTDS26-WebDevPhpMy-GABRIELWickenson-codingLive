@@ -66,17 +66,23 @@ CSS complexe pour créer un site professionnel.",
 
             <!-- ÉTAPE 1: Afficher les articles avec foreach -->
             <?php
-            foreach ($articles as $article) {
+            function afficherArticle($article){
                 echo ' <div class="col-md-4">';
                 echo '<div class="card">';
                 echo '<div class="card-body">';
-                echo '<h5 class="card-title">'.htmlspecialchars($article["titre"]).'</h5>';
-                echo '<p class="card-text">'.htmlspecialchars($article["contenu"]).'</p>';
+                echo '<h5 class="card-title">' . htmlspecialchars($article["titre"]) . '</h5>';
+                echo '<p class="card-text">' . htmlspecialchars($article["contenu"]) . '</p>';
                 echo '<a href="#" class="btn btn-primary">Lire plus</a>';
                 echo '</div>';
                 echo '</div>';
                 echo '</div>';
             }
+
+                foreach ($articles as $article) {
+                    afficherArticle($article);
+                }
+              
+            
             ?>
 
             <!-- Travail 1 -->
