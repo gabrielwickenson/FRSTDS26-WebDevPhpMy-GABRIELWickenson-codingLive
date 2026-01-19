@@ -27,6 +27,15 @@ répéter le code. Les fonctions organisent notre code.",
 CSS complexe pour créer un site professionnel.",
         "auteur" => "Charlie",
         "date" => "2025-01-10"
+    ),
+    //Article 4
+    array(
+        "id" => 4,
+        "titre" => "Fonction avec Return",
+        "contenu" => "Une fonction peut retourner une valeur pour l'utiliser 
+ailleurs dans le code. Très utile pour les calculs.",
+        "auteur" => "Alice",
+        "date" => "2025-01-12"
     )
 );
 
@@ -66,10 +75,12 @@ CSS complexe pour créer un site professionnel.",
 
             <!-- ÉTAPE 1: Afficher les articles avec foreach -->
             <?php
-            function afficherArticle($article){
+            function afficherArticle($article)
+            {
                 echo ' <div class="col-md-4">';
                 echo '<div class="card">';
                 echo '<div class="card-body">';
+                echo '<span style= "font-size: small ; color:gray;">' . htmlspecialchars($article["id"]) . '</span>';
                 echo '<h5 class="card-title">' . htmlspecialchars($article["titre"]) . '</h5>';
                 echo '<p class="card-text">' . htmlspecialchars($article["contenu"]) . '</p>';
                 echo '<a href="#" class="btn btn-primary">Lire plus</a>';
@@ -78,11 +89,25 @@ CSS complexe pour créer un site professionnel.",
                 echo '</div>';
             }
 
+            // FONCTION : Compter le nombre d'articles
+            function compterArticles($articles)
+            {
+                return count($articles);
+            }
+            // FONCTION : Obtenir un article par ID
+            function obtenirArticleParId($articles, $id)
+            {
                 foreach ($articles as $article) {
-                    afficherArticle($article);
+                    if ($article["id"] === $id) {
+                        return $article;
+                    }
                 }
-              
-            
+                return null;
+            }
+
+            foreach ($articles as $article) {
+                afficherArticle($article);
+            }
             ?>
 
             <!-- Travail 1 -->
