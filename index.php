@@ -83,15 +83,31 @@ ailleurs dans le code. Très utile pour les calculs.",
                 echo '<span style= "font-size: small ; color:gray;">' . htmlspecialchars($article["id"]) . '</span>';
                 echo '<h5 class="card-title">' . htmlspecialchars($article["titre"]) . '</h5>';
                 echo '<p class="card-text">' . htmlspecialchars($article["contenu"]) . '</p>';
+                echo '<small class= "text-muted"> Par ' . htmlspecialchars($article["auteur"]) . ' -- ' . $article["date"] . '</small>';
+                echo '  <div>';
                 echo '<a href="#" class="btn btn-primary">Lire plus</a>';
                 echo '</div>';
                 echo '</div>';
                 echo '</div>';
+                echo '</div>';
             }
-            
+            // FONCTION : Trier les articles par date (du plus récent au plus ancien)
+            function sortByDate($articles)
+            {
+                usort($articles, function ($a, $b) {
+                    // Convertir les dates en timestamps pour la comparaison
+                    $dateA = strtotime($a["date"]);
+                    $dateB = strtotime($b["date"]);
+                    // Trier du plus récent au plus ancien
+                    return $dateB - $dateA;
+                });
+                return $articles;
+            }
+
+            // FONCTION : Filtrer les articles par auteur
             function filterByAuthor($articles, $author)
             {
-               return array_filter($articles, function ($article) use ($author) {
+                return array_filter($articles, function ($article) use ($author) {
                     return $article["auteur"] === $author;
                 });
             }
@@ -112,12 +128,15 @@ ailleurs dans le code. Très utile pour les calculs.",
                 return null;
             }
 
+            // Trier les articles du plus récent au plus ancien
+            $articles = sortByDate($articles);
             foreach ($articles as $article) {
                 afficherArticle($article);
             }
-            // FONCTION : Filtrer les articles par auteur
+
+            // Exemple d'utilisation de la fonction de filtrage
             $alice_articles = filterByAuthor($articles, "Alice");
-            echo count ($alice_articles) . ' articles.'; // Affiche le nombre d'articles d'Alice (2 articles)
+            echo count($alice_articles) . ' articles.'; // Affiche le nombre d'articles d'Alice (2 articles)
             ?>
 
             <!-- Articles Cachés -->
