@@ -39,6 +39,21 @@ ailleurs dans le code. Très utile pour les calculs.",
     )
 );
 
+// Extraire les auteurs uniques
+$authors = array_unique(array_column($articles, "auteur"));
+
+// Récupérer l'auteur sélectionné depuis l'URL (GET)
+$selectedAuthor = isset($_GET['author']) ? $_GET['author'] : null;
+
+// Filtrer les articles selon l'auteur sélectionné
+if ($selectedAuthor) {
+    $filtered = array_filter($articles, function($article) use ($selectedAuthor) {
+        return $article['auteur'] === $selectedAuthor;
+    });
+} else {
+    $filtered = $articles; // Afficher tous les articles
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -68,6 +83,20 @@ ailleurs dans le code. Très utile pour les calculs.",
 
         <!-- Section Travaux -->
         <h2 class="mt-5">Mes Travaux</h2>
+
+         <!-- ÉTAPE 2: Ajouter des boutons de filtrage par auteur -->
+        <div class="mb-4">
+            <h5>Filtrer par auteur</h5>
+            <a href="?" class="btn btn-outline-secondary">Tous les articles</a>
+            <?php foreach ($authors as $author): ?>
+                <?php $isActive = ($selectedAuthor === $author) ? 'active' : ''; ?>
+                <a href="?author=<?= urlencode($author); ?>" 
+                   class="btn btn-outline-primary <?= $isActive; ?>">
+                   <?= htmlspecialchars($author); ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
 
         <!-- Grille de Travail -->
         <div class="row g-3 mt-3" id="conteneurTravaux">
@@ -128,17 +157,30 @@ ailleurs dans le code. Très utile pour les calculs.",
                 return null;
             }
 
-            // Trier les articles du plus récent au plus ancien
-            $articles = sortByDate($articles);
-            foreach ($articles as $article) {
-                afficherArticle($article);
+            // Récupérer le filtrage par auteur depuis l'URL
+            $selectedAuthor = $_GET['author'] ?? null;
+            //Appliquer le filtrage si un auteur est sélectionné
+            if ($selectedAuthor) {
+                $filtered = filterByAuthor($articles, $selectedAuthor);
+            }
+            //Sinon, afficher tous les articles
+            else {
+                //
+                $filtered = $articles;
             }
 
-            // Exemple d'utilisation de la fonction de filtrage
-            $alice_articles = filterByAuthor($articles, "Alice");
-            echo count($alice_articles) . ' articles.'; // Affiche le nombre d'articles d'Alice (2 articles)
+            
+            
+            echo "<p class='text-muted'>" . count($filtered) . " article(s) trouvé(s)</p>";
+            if (empty($filtered)) {
+                echo "<div class='alert alert-info'>Aucun article trouvé pour l'auteur sélectionné.</div>";
+            } else {
+                foreach ($filtered as $article) {
+                    echo afficherArticle($article);
+                }
+            }
             ?>
-
+            
             <!-- Articles Cachés -->
             <div class="row g-3 mt-3" id="articlesCachés" style="display: none;">
                 <!-- Article 4 -->
@@ -180,7 +222,7 @@ ailleurs dans le code. Très utile pour les calculs.",
                 <button id="boutChargerPlus" class="btn btn-success btn-lg">charger plus de Travaux</button>
             </div>
         </div>
-
+       
 
         <script src="script.js"></script>
     </div>
