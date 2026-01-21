@@ -88,6 +88,13 @@ ailleurs dans le code. Très utile pour les calculs.",
                 echo '</div>';
                 echo '</div>';
             }
+            
+            function filterByAuthor($articles, $author)
+            {
+               return array_filter($articles, function ($article) use ($author) {
+                    return $article["auteur"] === $author;
+                });
+            }
 
             // FONCTION : Compter le nombre d'articles
             function compterArticles($articles)
@@ -108,45 +115,14 @@ ailleurs dans le code. Très utile pour les calculs.",
             foreach ($articles as $article) {
                 afficherArticle($article);
             }
+            // FONCTION : Filtrer les articles par auteur
+            $alice_articles = filterByAuthor($articles, "Alice");
+            echo count ($alice_articles) . ' articles.'; // Affiche le nombre d'articles d'Alice (2 articles)
             ?>
 
-            <!-- Travail 1 -->
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Gaphique Design</h5>
-                        <p class="card-text">jai decouvert comment faire mon premier design . C'est fatiguant!</p>
-                        <a href="#" class="btn btn-primary">Lire plus</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Travail 2 -->
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Installation systeme solaire photovoltaique</h5>
-                        <p class="card-text">jai appris a faire l'installation de mon premier systemen. C'est
-                            hhhmmmm !</p>
-                        <a href="#" class="btn btn-primary">Lire plus</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Travail 3 -->
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Techniques Windows</h5>
-                        <p class="card-text">jai decouvert comment installer mon premier fenetre . C'est tres
-                            interesant.
-                            satisfaisant!</p>
-                        <a href="#" class="btn btn-primary">Lire plus</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Travails Caches -->
+            <!-- Articles Cachés -->
             <div class="row g-3 mt-3" id="articlesCachés" style="display: none;">
-                <!-- Travail 4 -->
+                <!-- Article 4 -->
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-body">
@@ -156,7 +132,7 @@ ailleurs dans le code. Très utile pour les calculs.",
                         </div>
                     </div>
                 </div>
-                <!-- Travail 5 -->
+                <!-- Article 5 -->
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-body">
@@ -167,7 +143,7 @@ ailleurs dans le code. Très utile pour les calculs.",
                         </div>
                     </div>
                 </div>
-                <!-- Travail 6 -->
+                <!-- Article 6 -->
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-body">
