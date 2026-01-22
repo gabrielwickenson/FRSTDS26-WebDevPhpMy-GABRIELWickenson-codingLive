@@ -1,3 +1,38 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    //initialiser un tableau pour stocker les erreurs
+    $errors = [];
+    //recupereration et nettoyage des données du formulaire
+    $name = trim($_POST["Name"]);
+    $email = trim($_POST["Email"]);
+    $message = trim($_POST["Message"]);
+    //validation couche 1 : Champs obligatoires
+    if (empty($name)) {
+        $errors[] = "Le nom est requis.";
+    }
+    if (empty($email)) {
+        $errors[] = "Un email valide est requis.";
+    }
+    if (empty($message)) {
+        $errors[] = "Le message ne peut pas être vide.";
+    }
+    //validation couche 2 : Format des données valides
+    if (empty($errors)) {
+        //verifiez la longueur du nom
+        if (strlen($name) < 2) {
+            $errors[] = "Le nom doit contenir au moins 2 caractères.";
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "L'adresse email n'est pas valide. {format : user@domain.com}";
+        }
+        if (strlen($message) < 10) {
+            $errors[] = "Le message doit contenir au moins 10 caractères.";
+        }
+    }
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -29,10 +64,18 @@
         <!-- Section Travaux -->
         <h2 class="mt-5">Confirmation d'envoi de message</h2>
         <?php
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            $name = htmlspecialchars($_POST["Name"]);
-            echo "<p>merci <strong>$name</strong>, pour votre message. Nous vous répondrons sous peu.</p>";
-        }
+     
+            if (!empty($errors)) {
+            echo '<div class="error-list">';
+                foreach ($errors as $error) {
+                    echo "<div class='alert alert-danger' role='alert'>$error</div>";
+                }
+            echo '</div>';
+            } else {
+                echo "<p> Merci, <strong>$name</strong>, pour votre message. Je vous recontacterai sous peu.</p>";
+
+            }
+        
         ?>
     </div>
 
@@ -40,3 +83,5 @@
 </body>
 
 </html>
+<?php
+}?>
